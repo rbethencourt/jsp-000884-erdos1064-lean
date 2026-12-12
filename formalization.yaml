@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 Formalization of Erdős Problem #1064 (JSP-000884)"
+  description: >-
+    A complete, elementary Lean 4 formalization of Erdős Problem #1064 (JSP-000884),
+    originally proved by Florian Luca and Carl Pomerance (2002): the set of natural
+    numbers n satisfying φ(n) > φ(n - φ(n)) has asymptotic natural density 1.
+    Proved via a 4-leaf elementary decomposition combining the (1-δ)(1+δ) < 1
+    Euler-product criterion, Finset.prod_one_add Markov bounds, divergence of
+    ∑_{q ≡ 1 (mod p)} 1/q from Mathlib's PrimesInAP, and block coprime counting,
+    with zero sorry and standard axioms only.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N37", "11B05"]
+
+sources:
+  - title: "On some problems of Mąkowski-Schinzel and Erdős concerning the arithmetical functions φ and σ"
+    authors:
+      - "Florian Luca"
+      - "Carl Pomerance"
+    type: "paper"
+    location: "Colloquium Mathematicum 92 (2002), pp. 111-130"
+    relationship: "other"
+    note: "Original mathematical solution (no mathematical solver claim is made by the formalization author)."
+  - title: "Formal Conjectures: ErdosProblems/1064.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1064.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1064.lean"
+    relationship: "other"
+    note: "Formalized statement matching Erdos1064.erdos_1064 in Challenge.lean."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1064.lean"
+    relationship: "builds-on"
+    note: "Proves the exact statement formalized as Erdos1064.erdos_1064 in google-deepmind/formal-conjectures."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statement of Erdős Problem #1064 (JSP-000884)
+    that {n | φ n > φ (n - φ n)} has natural density 1, with zero sorry and
+    standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Open Recursion Lean (Gen 7)"
+      tool_setup: >-
+        Human-directed Open Recursion Lean (Gen 7) SkeletonPlanner and multi-kernel
+        verification workflow running locally on Apple Silicon (M5 Max).
+      cost:
+        wall_time: "~15 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Statement-first 4-leaf DAG decomposition (Euler-product criterion,
+        Markov bounds on n/φ(n) and prime-tail products, divergence of
+        ∑_{q ≡ 1 (mod p)} 1/q via Mathlib PrimesInAP, and block coprime counting),
+        verified across six independent paranoid kernels.
+  spend_usd: "not tracked"
+  notes: >-
+    Complete zero-sorry Lean 4 formalization built and verified locally with
+    Open Recursion Lean (Gen 7).
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and Erdos1064/Defs.lean match
+    FormalConjecturesForMathlib/Data/Set/Density.lean and
+    FormalConjectures/ErdosProblems/1064.lean word-for-word, and pass all six
+    independent paranoid kernels via lake comparator --paranoid.
+
+alignment:
+  namespace: "Erdos1064"
+  statements:
+    - source: "Erdős Problem #1064 / JSP-000884"
+      lean: "Erdos1064.erdos_1064"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos1064.erdos_1064 in google-deepmind/formal-conjectures."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Florian Luca and Carl Pomerance (2002), and The Justin Sun Prize.
