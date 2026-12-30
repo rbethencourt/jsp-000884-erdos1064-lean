@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "AI-Assisted Lean 4 Formalization (Palomar Registry)"
+type: software
+authors:
+  - family-names: Bethencourt
+    given-names: Ryan
+    website: "https://greyarealabs.co/ryan-bethencourt/"
+url: "https://greyarealabs.co/2026/12/29/ai-assisted-mathematician-lean-4-palomar/"
+license: Apache-2.0
+date-released: 2026-12-29
